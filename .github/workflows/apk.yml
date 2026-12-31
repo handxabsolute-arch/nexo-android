@@ -16,16 +16,16 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Accept Android SDK licenses
-        run: |
-          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses --sdk_root=/usr/local/lib/android/sdk || true
+      - uses: android-actions/setup-android@v3
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Install Gradle 8.7
+        run: |
+          curl -sSL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /opt/gradle
+          echo "/opt/gradle/gradle-8.7/bin" >> $GITHUB_PATH
 
       - name: Build Debug APK
-        run: |
-          gradle wrapper --gradle-version 8.7 --distribution-type bin
-          ./gradlew assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx2g"
 
       - uses: actions/upload-artifact@v4
         with:
