@@ -20,7 +20,7 @@ class MainActivity : AppCompatActivity() {
         webView.webChromeClient = WebChromeClient()
 
         // Замени 100.x.x.x на свой адрес из Tailscale (или туннеля), порт 3000
-        webView.loadUrl("http://100.x.x.x:3000")
+        webView.loadUrl("http://192.168.0.11")
     }
 
     @Deprecated("Deprecated in Java")
